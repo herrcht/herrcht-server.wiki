@@ -80,7 +80,7 @@ services:
       HERRCHT_SERVER_NAME: "My Herrcht Instance"
       HERRCHT_REGISTRATION_ENABLED: "true"
       HERRCHT_DOCS_DIR: /app/docs
-      HERRCHT_CORS_ALLOWED_ORIGINS: [https://herrcht.github.io](https://herrcht.github.io)
+      HERRCHT_CORS_ALLOWED_ORIGINS: https://herrcht.github.io
       HERRCHT_LINK_HOMEPAGE: ""
       HERRCHT_LINK_TOS: ""
       HERRCHT_LINK_COC: ""
@@ -92,7 +92,7 @@ services:
 
       # Update Check
       HERRCHT_UPDATE_CHECK_ENABLED: "true"
-      HERRCHT_UPDATE_CHECK_URL: [https://herrcht.github.io/herrcht-server/version.json](https://herrcht.github.io/herrcht-server/version.json)
+      HERRCHT_UPDATE_CHECK_URL: https://herrcht.github.io/herrcht-server/version.json
     volumes:
       - ./docs:/app/docs
 
@@ -149,4 +149,4 @@ docker compose up -d
 | `HERRCHT_TRUSTED_PROXIES` | `127.0.0.1/32,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Comma-separated CIDR ranges of reverse proxies trusted to forward `X-Forwarded-For` client IPs. |
 | `HERRCHT_UPDATE_CHECK_ENABLED` | `true` | Enables or disables remote release manifest awareness. |
 | `HERRCHT_UPDATE_CHECK_URL` | `https://herrcht.github.io/herrcht-server/version.json` | URL of the release version manifest. |
-> **Advanced Gameplay Tuning (`herrcht.game.*`):** Parameters such as world acceleration (`herrcht.game.acceleration`) and starter colony resources/buildings are configured via `application.yml` — see [Standalone `.jar` & `application.yml](Standalone-JAR-Deployment)`.
+> **Advanced Gameplay Tuning (`herrcht.game.*`):** Parameters such as world acceleration (`herrcht.game.acceleration`) and starter colony resources/buildings are configured via `application.yml` — see [Standalone `.jar` & `application.yml`](Standalone-JAR-Deployment)`.
