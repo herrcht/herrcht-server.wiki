@@ -1,22 +1,22 @@
-# Standalone `.jar` Deployment & `application.yml`
+# Execução Standalone `.jar` & `application.yml`
 
-Running the standalone `.jar` directly is ideal for local development or bare-metal/VPS deployments without Docker.
+A execução direta do `.jar` standalone é ideal para desenvolvimento local ou implantação em VPS/servidor dedicado sem Docker.
 
-* **Official PostgreSQL Documentation:** [postgresql.org/docs](https://www.postgresql.org/docs/)
-* **Official Redis Documentation:** [redis.io/docs](https://redis.io/docs/)
+* **Documentação oficial do PostgreSQL:** [postgresql.org/docs](https://www.postgresql.org/docs/)
+* **Documentação oficial do Redis:** [redis.io/docs](https://redis.io/docs/)
 
 ---
 
-## 1. Prerequisites & Default Profile Behavior
+## 1. Pré-requisitos e Comportamento do Perfil Padrão
 
-1. Install **Java 25 (JRE or JDK)**.
-2. Download `herrcht-server-<version>.jar` from the [Releases](https://github.com/herrcht/herrcht-server/releases) page.
-3. **Default Profile (`dev`):** When started without setting `SPRING_PROFILES_ACTIVE`, the `.jar` defaults to the `dev` profile:
-   - Uses an embedded file-based **H2** database at `./.data/herrcht_dev`.
-   - Enables the H2 web console at `/h2-console`.
-   - Allows CORS from `http://localhost:*` and `http://127.0.0.1:*`.
+1. Instale o **Java 25 (JRE ou JDK)**.
+2. Baixe o arquivo `herrcht-server-<versao>.jar` na página de [Releases](https://github.com/herrcht/herrcht-server/releases).
+3. **Perfil Padrão (`dev`):** Quando executado sem definir `SPRING_PROFILES_ACTIVE`, o `.jar` inicia no perfil `dev`:
+   - Utiliza um banco de dados **H2** embarcado em arquivo (`./.data/herrcht_dev`).
+   - Habilita o console web do H2 em `/h2-console`.
+   - Libera CORS para `http://localhost:*` e `http://127.0.0.1:*`.
 
-To run a quick local test with H2:
+Para iniciar um teste local rápido com H2:
 ```bash
 java -jar herrcht-server-0.2.0.jar
 
@@ -24,16 +24,16 @@ java -jar herrcht-server-0.2.0.jar
 
 ---
 
-## 2. Production Configuration via `application.yml`
+## 2. Configuração de Produção via `application.yml`
 
-For production or public instances, place an `application.yml` file in the **exact same directory** as the `.jar` file (Spring Boot loads `./application.yml` automatically and overrides embedded defaults):
+Para instâncias de produção ou servidores públicos, crie um arquivo `application.yml` no **mesmo diretório** do `.jar` (o Spring Boot carrega `./application.yml` automaticamente e sobrescreve os valores padrão embutidos):
 
 ```yaml
 spring:
   application:
     name: herrcht
   profiles:
-    active: docker # Switches to PostgreSQL mode and disables the H2 console
+    active: docker # Ativa o modo PostgreSQL e desabilita o console H2
   datasource:
     url: jdbc:postgresql://localhost:5432/herrcht
     username: herrcht
@@ -59,14 +59,14 @@ server:
 herrcht:
   update-check:
     enabled: true
-    manifest-url: https://herrcht.github.io/herrcht-server/version.json
+    manifest-url: [https://herrcht.github.io/herrcht-server/version.json](https://herrcht.github.io/herrcht-server/version.json)
   session:
-    store: jdbc # Use "jdbc" (PostgreSQL/H2) or "redis"
+    store: jdbc # Use "jdbc" (PostgreSQL/H2) ou "redis"
   cors:
     allowed-origins:
-      - "https://herrcht.github.io"
+      - "[https://herrcht.github.io](https://herrcht.github.io)"
   server:
-    name: "My Herrcht Realm"
+    name: "Minha Instância Herrcht"
     registration-enabled: true
     docs-dir: "./config/docs"
     links:
@@ -75,11 +75,11 @@ herrcht:
       code-of-conduct-url: ""
     rate-limit:
       enabled: true
-      store: memory # Use "memory" or "redis"
+      store: memory # Use "memory" ou "redis"
       requests-per-minute: 60
       trusted-proxies: "127.0.0.1/32,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   game:
-    acceleration: 1.0 # Supported pace multipliers: 0.5, 1.0, 2.0, or 3.0
+    acceleration: 1.0 # Multiplicadores suportados: 0.5, 1.0, 2.0 ou 3.0
     starter:
       credits: 500
       food: 300
@@ -104,29 +104,29 @@ management:
 
 ```
 
-Run the server:
+Inicie o servidor:
 
 ```bash
 java -jar herrcht-server-0.2.0.jar
 
 ```
 
-> **Note:** On first boot, `welcome.md`, `motd.md`, and `rules.md` are automatically created inside `./config/docs` (or the directory configured in `herrcht.server.docs-dir`).
+> **Nota:** Na primeira inicialização, os modelos padrão `welcome.md`, `motd.md` e `rules.md` são criados automaticamente dentro de `./config/docs` (ou no diretório definido em `herrcht.server.docs-dir`).
 
 ---
 
-## 3. Gameplay & Actuator Properties Reference (`application.yml`)
+## 3. Referência de Propriedades de Jogo e Monitoramento (`application.yml`)
 
-In addition to all [environment variables listed in the Docker guide](Docker-Deployment#environment-variables-reference), `application.yml` lets administrators customize initial world balance:
+Além de todas as [variáveis de ambiente listadas no guia Docker](Implantacao-com-Docker#3-referência-de-variáveis-de-ambiente), o `application.yml` permite ajustar o balanceamento inicial do mundo:
 
-| YAML Property | Default | Description |
+| Propriedade YAML | Padrão | Descrição |
 | --- | --- | --- |
-| `herrcht.game.acceleration` | `1.0` | Global simulation speed multiplier (`0.5`, `1.0`, `2.0`, or `3.0`). Affects resource production, consumption, population growth, and build times. |
-| `herrcht.game.starter.credits` | `500` | Initial credits granted to newly registered civilizations. |
-| `herrcht.game.starter.food` | `300` | Initial `FOOD` stock on a player's capital planet. |
-| `herrcht.game.starter.water` | `300` | Initial `WATER` stock on a player's capital planet. |
-| `herrcht.game.starter.construction-materials` | `400` | Initial `CONSTRUCTION_MATERIALS` stock on a player's capital planet. |
-| `herrcht.game.starter.minerals` | `250` | Initial `MINERALS` stock on a player's capital planet. |
-| `herrcht.game.starter.population` | `100` | Initial population on a player's capital planet. |
-| `herrcht.game.starter.buildings` | *(7 core buildings)* | List of `BuildingType` structures initialized at Level 1 on new capital planets. |
-| `management.endpoints.web.exposure.include` | `health,info,prometheus` | Exposed Spring Boot Actuator endpoints for health checks and Prometheus metrics scraping. |
+| `herrcht.game.acceleration` | `1.0` | Multiplicador global de velocidade da simulação (`0.5`, `1.0`, `2.0` ou `3.0`). Afeta produção, consumo, crescimento populacional e tempos de obra. |
+| `herrcht.game.starter.credits` | `500` | Créditos iniciais concedidos a novas civilizações registradas. |
+| `herrcht.game.starter.food` | `300` | Estoque inicial de `FOOD` no planeta capital. |
+| `herrcht.game.starter.water` | `300` | Estoque inicial de `WATER` no planeta capital. |
+| `herrcht.game.starter.construction-materials` | `400` | Estoque inicial de `CONSTRUCTION_MATERIALS` no planeta capital. |
+| `herrcht.game.starter.minerals` | `250` | Estoque inicial de `MINERALS` no planeta capital. |
+| `herrcht.game.starter.population` | `100` | População inicial no planeta capital. |
+| `herrcht.game.starter.buildings` | *(7 estruturas base)* | Lista de construções (`BuildingType`) iniciadas no Nível 1 em novos planetas capitais. |
+| `management.endpoints.web.exposure.include` | `health,info,prometheus` | Endpoints do Spring Boot Actuator expostos para *health check* e coleta de métricas Prometheus. |
