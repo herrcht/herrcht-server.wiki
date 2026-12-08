@@ -28,7 +28,7 @@ server {
     server_name play.your-domain.example;
 
     location / {
-        proxy_pass [http://127.0.0.1:8080](http://127.0.0.1:8080);
+        proxy_pass http://127.0.0.1:8080;
         proxy_http_version 1.1;
 
         proxy_set_header Host $host;
@@ -138,7 +138,7 @@ services:
       SPRING_DATASOURCE_USERNAME: herrcht
       SPRING_DATASOURCE_PASSWORD: change_me_in_prod
       HERRCHT_SERVER_NAME: "My Herrcht Instance"
-      HERRCHT_CORS_ALLOWED_ORIGINS: [https://herrcht.github.io](https://herrcht.github.io)
+      HERRCHT_CORS_ALLOWED_ORIGINS: https://herrcht.github.io
       HERRCHT_DOCS_DIR: /app/docs
     volumes:
       - ./docs:/app/docs
